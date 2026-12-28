@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse All-in-One</title>
+<meta name="description" content="Video, photo, document, search සහ reminder වැඩ Muse ට කියන්න පුළුවන් වෙනම web application එක.">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#151b31;--card2:#1b2340;--text:#f4f6ff;--muted:#aab3d6;--accent:#7c5cff;--accent2:#00c2a8;--border:#2a3358}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2b1e6b,transparent),radial-gradient(700px 400px at -10% 20%,#063f3a,transparent),var(--bg);color:var(--text)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 90px}
+header{text-align:center;padding:26px 0 8px}h1{font-size:clamp(30px,6vw,48px);margin:0 0 8px}.sub{color:var(--muted);font-size:17px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+.cat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 14px;text-align:center;cursor:pointer;color:var(--text);font-size:16px;transition:.15s}
+.cat:hover{transform:translateY(-2px)}.cat.active{border-color:var(--accent);background:var(--card2);box-shadow:0 0 0 2px var(--accent) inset}
+.cat .icon{font-size:30px;display:block;margin-bottom:8px}.cat small{display:block;color:var(--muted);margin-top:5px;line-height:1.45}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px}
+label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:130px;border-radius:14px;border:1px solid var(--border);background:#0e1430;color:var(--text);padding:14px;font-size:16px;line-height:1.6;resize:vertical}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--border);background:#0e1430;color:var(--muted);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:0;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer}
+button.secondary{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:14px 18px;font-size:15px;cursor:pointer}
+.note{color:var(--muted);line-height:1.7;font-size:14.5px;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;color:var(--muted);line-height:1.65}.step b{color:var(--text)}
+footer{text-align:center;color:var(--muted);margin-top:30px;font-size:14px}
+#toast{display:none;margin-top:14px;background:#063f3a;border:1px solid var(--accent2);border-radius:12px;padding:12px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>✨ Muse All-in-One</h1>
+<p class="sub">ඔයාගේ හැම වැඩක්ම එක තැනකින් Muse ට කියන්න.<br>Video • Photo • Document • Search • Reminder</p>
+</header>
+
+<div class="grid" id="cats">
+<button class="cat active" data-cat="Video"><span class="icon">🎬</span>Video<small>Sharp කරන්න, watermark අයින් කරන්න, environment මාරු කරන්න, public link</small></button>
+<button class="cat" data-cat="Photo"><span class="icon">🖼️</span>Photo<small>අලුත් photo හදන්න, edit කරන්න</small></button>
+<button class="cat" data-cat="Document"><span class="icon">📄</span>Document<small>ලිපි, CV, රචනා, slides</small></button>
+<button class="cat" data-cat="Search"><span class="icon">🔎</span>Search<small>ඕනෑම දෙයක් හොයලා සිංහලෙන් කියන්න</small></button>
+<button class="cat" data-cat="Reminder"><span class="icon">⏰</span>Reminder<small>වෙලාවට මතක් කරන්න</small></button>
+<button class="cat" data-cat="වෙනත්"><span class="icon">💬</span>වෙනත්<small>ඕනෑම වැඩක්</small></button>
+</div>
+
+<div class="panel">
+<label for="req">ඔයාට කරගන්න ඕනේ දේ ලියන්න</label>
+<textarea id="req" placeholder="උදා: මේ video එක ultra sharp කරලා watermark එක අයින් කරලා public link එක එවන්න"></textarea>
+<div class="examples" id="examples"></div>
+<div class="actions">
+<button class="primary" id="send">Muse ට යවන්න 🚀</button>
+<button class="secondary" id="copy">Request එක copy කරන්න</button>
+</div>
+<div id="toast"></div>
+<p class="note">“Muse ට යවන්න” ඔබපුවාම GitHub එකේ request එකක් හැදෙන පිටුව open වෙනවා. එතන <b>Submit new issue</b> ඔබන්න — එතකොට request එක Muse ට ලැබෙනවා, Muse වැඩේ කරලා එතනම උත්තර දෙනවා. Video/photo file එකක් තියෙනවා නම්, ඒක Muse chat එකට එවන එක තමයි ලේසිම.</p>
+</div>
+
+<div class="steps">
+<div class="step"><b>1. තෝරන්න</b><br>Video, Photo, Document, Search හෝ Reminder එකක් තෝරන්න.</div>
+<div class="step"><b>2. ලියන්න</b><br>කරගන්න ඕනේ දේ සිංහලෙන් හරි English එකෙන් හරි ලියන්න.</div>
+<div class="step"><b>3. යවන්න</b><br>යවලා, GitHub පිටුවේ Submit ඔබන්න. Muse වැඩේ පටන් ගන්නවා.</div>
+</div>
+
+<footer>GitHub + Vercel + Muse සම්බන්ධ කරලා හදපු වෙනම web application එකක්</footer>
+</div>
+<script>
+const REPO="vidushashashiru-cloud/muse-all-in-one-interface";
+let cat="Video";
+const examples={
+"Video":["Video එක ultra sharp කරන්න, pixels හොඳට පේන්න","Watermark එක remove කරන්න","Environment එක green jungle with waterfall කරන්න","Public link එක එවන්න"],
+"Photo":["ලස්සන wallpaper එකක් හදන්න","Photo එක sharp කරන්න"],
+"Document":["නිවාඩු ලිපියක් ලියන්න","CV එකක් හදන්න"],
+"Search":["අද කාලගුණය කොහොමද?","මේ ගැන සිංහලෙන් කියන්න"],
+"Reminder":["හෙට උදේ 8ට මතක් කරන්න"],
+"වෙනත්":["මට උදව් කරන්න"]
+};
+const req=document.getElementById('req'),ex=document.getElementById('examples'),toast=document.getElementById('toast');
+function renderExamples(){ex.innerHTML='';(examples[cat]||[]).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>{req.value=t;req.focus()};ex.appendChild(b)})}
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.cat;renderExamples()});
+renderExamples();
+function text(){return req.value.trim()}
+document.getElementById('send').onclick=()=>{
+ if(!text()){toast.style.display='block';toast.textContent='මුලින්ම ඔයාට කරගන්න ඕනේ දේ ලියන්න 🙂';req.focus();return}
+ const title=encodeURIComponent(`[${cat}] ${text().slice(0,80)}`);
+ const body=encodeURIComponent(`වර්ගය: ${cat}\n\nRequest එක:\n${text()}\n\n— Muse All-in-One website එකෙන් යැව්වේ`);
+ window.open(`https://github.com/${REPO}/issues/new?title=${title}&body=${body}`,'_blank');
+ toast.style.display='block';toast.textContent='GitHub පිටුව open වුණා. එතන Submit new issue ඔබන්න, එතකොට Muse ට request එක ලැබෙනවා ✅';
+};
+document.getElementById('copy').onclick=async()=>{
+ if(!text()){toast.style.display='block';toast.textContent='මුලින්ම request එක ලියන්න 🙂';return}
+ await navigator.clipboard.writeText(`[${cat}] ${text()}`);
+ toast.style.display='block';toast.textContent='Copy වුණා ✅ Muse chat එකට paste කරලා යවන්නත් පුළුවන්.';
+};
+</script>
+</body>
+</html>
