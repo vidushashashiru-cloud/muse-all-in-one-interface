@@ -3,96 +3,351 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muse All-in-One</title>
-<meta name="description" content="Video, photo, document, search සහ reminder වැඩ Muse ට කියන්න පුළුවන් වෙනම web application එක.">
+<title>VIKKA AI</title>
+<meta name="description" content="VIKKA AI — video, photo, document, search සහ reminder වැඩ Muse AI ට කියන්න, output එක මෙතනින්ම ගන්න, Facebook Page එකට upload කරන්න.">
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--card:#151b31;--card2:#1b2340;--text:#f4f6ff;--muted:#aab3d6;--accent:#7c5cff;--accent2:#00c2a8;--border:#2a3358}
+:root{color-scheme:dark;--bg:#0b1020;--card:#151b31;--card2:#1b2340;--text:#f4f6ff;--muted:#aab3d6;--accent:#7c5cff;--accent2:#00c2a8;--fb:#1877f2;--border:#2a3358;--danger:#ff6b81}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2b1e6b,transparent),radial-gradient(700px 400px at -10% 20%,#063f3a,transparent),var(--bg);color:var(--text)}
-.wrap{max-width:880px;margin:0 auto;padding:28px 18px 90px}
-header{text-align:center;padding:26px 0 8px}h1{font-size:clamp(30px,6vw,48px);margin:0 0 8px}.sub{color:var(--muted);font-size:17px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
-.cat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 14px;text-align:center;cursor:pointer;color:var(--text);font-size:16px;transition:.15s}
-.cat:hover{transform:translateY(-2px)}.cat.active{border-color:var(--accent);background:var(--card2);box-shadow:0 0 0 2px var(--accent) inset}
-.cat .icon{font-size:30px;display:block;margin-bottom:8px}.cat small{display:block;color:var(--muted);margin-top:5px;line-height:1.45}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px}
-label{font-weight:700;display:block;margin-bottom:8px}
-textarea{width:100%;min-height:130px;border-radius:14px;border:1px solid var(--border);background:#0e1430;color:var(--text);padding:14px;font-size:16px;line-height:1.6;resize:vertical}
-.examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{border:1px solid var(--border);background:#0e1430;color:var(--muted);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border:0;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer}
-button.secondary{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:14px 18px;font-size:15px;cursor:pointer}
-.note{color:var(--muted);line-height:1.7;font-size:14.5px;margin-top:16px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
-.step{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;color:var(--muted);line-height:1.65}.step b{color:var(--text)}
-footer{text-align:center;color:var(--muted);margin-top:30px;font-size:14px}
-#toast{display:none;margin-top:14px;background:#063f3a;border:1px solid var(--accent2);border-radius:12px;padding:12px 14px}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 90px}
+header{text-align:center;padding:22px 0 6px}h1{font-size:clamp(34px,7vw,54px);margin:0 0 6px;letter-spacing:1px;background:linear-gradient(90deg,#b7a6ff,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16.5px;line-height:1.65;margin:0}
+h2{font-size:21px;margin:0 0 6px}.hint{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:20px;margin-top:20px}
+label{font-weight:700;display:block;margin:14px 0 7px}label:first-of-type{margin-top:0}
+input[type=text],input[type=url],textarea,select{width:100%;border-radius:13px;border:1px solid var(--border);background:#0e1430;color:var(--text);padding:12px 14px;font-size:16px;line-height:1.55}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.chip{border:1px solid var(--border);background:#0e1430;color:var(--muted);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px}
+.chip.active{color:#fff;border-color:var(--accent);background:var(--card2);box-shadow:0 0 0 1px var(--accent) inset}
+.attach{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.attachBtn{background:var(--card2);border:1px dashed var(--accent);color:var(--text);border-radius:14px;padding:12px 18px;font-size:15px;cursor:pointer}
+#fileInfo{color:var(--muted);font-size:14.5px;word-break:break-all}
+#preview{margin-top:14px;display:none}#preview video,#preview img{max-width:100%;max-height:340px;border-radius:16px;border:1px solid var(--border)}
+progress{width:100%;height:14px;margin-top:12px;display:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:14px;padding:14px 24px;font-size:16.5px;font-weight:800;cursor:pointer}
+button.secondary{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:14px;padding:13px 18px;font-size:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+a.btn{display:inline-block;text-decoration:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px}
+a.btn.pub{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+a.btn.dl{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+a.btn.fb{background:var(--fb);color:#fff}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15.5px}
+.toggle input{width:22px;height:22px;accent-color:var(--accent)}
+.pageRow{display:flex;gap:10px;align-items:center;background:#0e1430;border:1px solid var(--border);border-radius:14px;padding:11px 14px;margin-top:9px;flex-wrap:wrap}
+.pageRow b{flex:1;min-width:140px}.pageRow span{color:var(--muted);font-size:13.5px;word-break:break-all}
+.pageRow button{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:10px;padding:6px 12px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.result{background:#0e1430;border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:13px}
+.result h3{margin:0 0 5px;font-size:17.5px}.result .meta{color:var(--muted);font-size:13.5px;line-height:1.6}
+.badge{display:inline-block;border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:800;vertical-align:2px;margin-left:7px}
+.badge.done{background:#063f3a;color:#5eead4}.badge.working,.badge.pending{background:#3a2f06;color:#fcd34d}.badge.failed{background:#3f0613;color:#fda4af}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.stat{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:9px 15px;text-align:center;min-width:92px}
+.stat b{display:block;font-size:19px}.stat span{color:var(--muted);font-size:12.5px}
+#toast{display:none;margin-top:15px;background:#063f3a;border:1px solid var(--accent2);border-radius:13px;padding:12px 15px;line-height:1.65}
+#toast.err{background:#3f0613;border-color:var(--danger)}
+#pinGate{max-width:420px;margin:8vh auto 0;text-align:center}
+#pinInput{text-align:center;font-size:30px;letter-spacing:12px;padding:15px}
+.note{color:var(--muted);line-height:1.7;font-size:14.5px}
+footer{text-align:center;color:var(--muted);margin-top:34px;font-size:14px;line-height:1.7}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+<!-- PIN gate -->
+<div id="pinGate" class="panel">
+  <h1>VIKKA AI</h1>
+  <p class="sub">ඇතුළු වෙන්න PIN එක දාන්න 🔐<br><small>Enter your 6-digit PIN</small></p>
+  <label for="pinInput" style="text-align:left">PIN</label>
+  <input id="pinInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+  <div class="actions" style="justify-content:center">
+    <button class="primary" id="pinBtn">ඇතුළු වෙන්න</button>
+  </div>
+  <div id="pinToast" class="note" style="margin-top:12px"></div>
+</div>
+
+<div id="app" class="hidden">
 <header>
-<h1>✨ Muse All-in-One</h1>
-<p class="sub">ඔයාගේ හැම වැඩක්ම එක තැනකින් Muse ට කියන්න.<br>Video • Photo • Document • Search • Reminder</p>
+  <h1>✨ VIKKA AI</h1>
+  <p class="sub">Chat එකේ prompt එක දාන්න, file / video attach කරන්න —<br>Muse AI වැඩේ කරලා output එක මෙතනින්ම දෙනවා.</p>
 </header>
 
-<div class="grid" id="cats">
-<button class="cat active" data-cat="Video"><span class="icon">🎬</span>Video<small>Sharp කරන්න, watermark අයින් කරන්න, environment මාරු කරන්න, public link</small></button>
-<button class="cat" data-cat="Photo"><span class="icon">🖼️</span>Photo<small>අලුත් photo හදන්න, edit කරන්න</small></button>
-<button class="cat" data-cat="Document"><span class="icon">📄</span>Document<small>ලිපි, CV, රචනා, slides</small></button>
-<button class="cat" data-cat="Search"><span class="icon">🔎</span>Search<small>ඕනෑම දෙයක් හොයලා සිංහලෙන් කියන්න</small></button>
-<button class="cat" data-cat="Reminder"><span class="icon">⏰</span>Reminder<small>වෙලාවට මතක් කරන්න</small></button>
-<button class="cat" data-cat="වෙනත්"><span class="icon">💬</span>වෙනත්<small>ඕනෑම වැඩක්</small></button>
+<!-- Chat / request -->
+<section class="panel">
+  <h2>💬 Muse AI ට වැඩක් කියන්න</h2>
+  <p class="hint">වර්ගයක් තෝරලා, කරගන්න ඕනේ දේ ලියලා, ඕනේ නම් video / photo / file එකක් attach කරලා යවන්න.</p>
+  <div class="chips" id="cats"></div>
+  <label for="prompt">Prompt එක</label>
+  <textarea id="prompt" placeholder="උදා: මේ video එක ultra sharp කරලා, watermark එක අයින් කරලා, environment එක green jungle with waterfall කරලා දෙන්න"></textarea>
+  <div class="chips" id="examples"></div>
+
+  <div class="attach">
+    <button class="attachBtn" id="attachBtn" type="button">📎 File / Video attach කරන්න</button>
+    <input type="file" id="fileInput" class="hidden" accept="video/*,image/*,.pdf,.doc,.docx,.txt">
+    <span id="fileInfo">File එකක් තෝරලා නෑ</span>
+  </div>
+  <div id="preview"></div>
+  <progress id="upProgress" max="100" value="0"></progress>
+
+  <div class="actions">
+    <button class="primary" id="sendBtn">Muse AI ට යවන්න 🚀</button>
+    <button class="secondary" id="copyBtn">Request එක copy කරන්න</button>
+  </div>
+  <div id="toast"></div>
+  <p class="note">යවපුවාම file එක upload වෙලා, request එක Muse ට ලැබෙනවා (GitHub එකේ පිටුවක් open වුණොත් එතන <b>Submit new issue</b> ඔබන්න). වැඩේ ඉවර වුණාම output එක පහළ <b>"Output / මගේ වැඩ"</b> එකේ public link + download options එක්ක පෙන්වනවා.</p>
+</section>
+
+<!-- Facebook Pages -->
+<section class="panel">
+  <h2>📘 Facebook Pages</h2>
+  <p class="hint">ඔයාගේ Facebook Page එක මෙතන add කරලා තියාගන්න. Video එකක් Page එකට upload කරන්න ඕනේ නම්, page එක තෝරලා title, hashtags දාලා, උඩ chat එකෙන්ම request එක යවන්න — Muse upload එක කරලා post link එකයි analysis එකයි මෙතනට දෙනවා.</p>
+  <div class="two">
+    <div><label for="pageName">Page නම</label><input type="text" id="pageName" placeholder="උදා: VIKKA"></div>
+    <div><label for="pageUrl">Page URL / ID</label><input type="url" id="pageUrl" placeholder="https://facebook.com/yourpage"></div>
+  </div>
+  <div class="actions"><button class="secondary" id="addPageBtn">➕ Page එක add කරන්න</button></div>
+  <div id="pageList"></div>
+
+  <label for="fbPage">Upload කරන Page එක</label>
+  <select id="fbPage"><option value="">— Page එකක් තෝරන්න (upload ඕනේ නැත්නම් හිස්ව තියන්න) —</option></select>
+  <label for="fbTitle">Video title එක</label>
+  <input type="text" id="fbTitle" placeholder="උදා: Jungle එකේ ලස්සන දර්ශනයක් 🌿">
+  <label for="fbTags">Hashtags</label>
+  <input type="text" id="fbTags" placeholder="#nature #srilanka #ai #viral">
+  <div class="toggle"><input type="checkbox" id="aiLabel" checked><label for="aiLabel" style="margin:0">AI label එක දාන්න (AI වලින් හදපු content කියලා ලකුණු කරන්න)</label></div>
+</section>
+
+<!-- Output -->
+<section class="panel">
+  <h2>🎁 Output / මගේ වැඩ</h2>
+  <p class="hint">Muse ඉවර කරපු වැඩ මෙතන පෙන්වනවා — <b>Public link</b> එකෙන් බලන්න / share කරන්න, <b>Download</b> එකෙන් save කරගන්න. Facebook එකට upload කරපු video වල views, likes, comments, shares analysis එකත් මෙතනම බලන්න පුළුවන්.</p>
+  <div class="actions" style="margin-top:0"><button class="secondary" id="refreshBtn">🔄 Refresh කරන්න</button></div>
+  <div id="results"><p class="note">Loading…</p></div>
+</section>
+
+<footer>VIKKA AI — GitHub + Vercel + Muse AI සම්බන්ධ කරලා හදපු වෙනම web application එකක්</footer>
+</div>
 </div>
 
-<div class="panel">
-<label for="req">ඔයාට කරගන්න ඕනේ දේ ලියන්න</label>
-<textarea id="req" placeholder="උදා: මේ video එක ultra sharp කරලා watermark එක අයින් කරලා public link එක එවන්න"></textarea>
-<div class="examples" id="examples"></div>
-<div class="actions">
-<button class="primary" id="send">Muse ට යවන්න 🚀</button>
-<button class="secondary" id="copy">Request එක copy කරන්න</button>
-</div>
-<div id="toast"></div>
-<p class="note">“Muse ට යවන්න” ඔබපුවාම GitHub එකේ request එකක් හැදෙන පිටුව open වෙනවා. එතන <b>Submit new issue</b> ඔබන්න — එතකොට request එක Muse ට ලැබෙනවා, Muse වැඩේ කරලා එතනම උත්තර දෙනවා. Video/photo file එකක් තියෙනවා නම්, ඒක Muse chat එකට එවන එක තමයි ලේසිම.</p>
-</div>
+<script type="module">
+const REPO = "vidushashashiru-cloud/muse-all-in-one-interface";
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem('vikkaToken') || '';
+let category = 'Video';
+let attachedFile = null;
 
-<div class="steps">
-<div class="step"><b>1. තෝරන්න</b><br>Video, Photo, Document, Search හෝ Reminder එකක් තෝරන්න.</div>
-<div class="step"><b>2. ලියන්න</b><br>කරගන්න ඕනේ දේ සිංහලෙන් හරි English එකෙන් හරි ලියන්න.</div>
-<div class="step"><b>3. යවන්න</b><br>යවලා, GitHub පිටුවේ Submit ඔබන්න. Muse වැඩේ පටන් ගන්නවා.</div>
-</div>
+const CATS = {
+  'Video': ['Video එක ultra sharp කරන්න, pixels හොඳට පේන්න','Watermark එක remove කරන්න','Environment එක green jungle with waterfall කරන්න','Public link එකයි download එකයි දෙකම දෙන්න'],
+  'Photo': ['ලස්සන wallpaper එකක් හදන්න','Photo එක sharp කරන්න'],
+  'Document': ['නිවාඩු ලිපියක් ලියන්න','CV එකක් හදන්න'],
+  'Search': ['අද කාලගුණය කොහොමද?','මේ ගැන සිංහලෙන් කියන්න'],
+  'Reminder': ['හෙට උදේ 8ට මතක් කරන්න'],
+  'වෙනත්': ['මට උදව් කරන්න']
+};
+const CAT_ICONS = {'Video':'🎬','Photo':'🖼️','Document':'📄','Search':'🔎','Reminder':'⏰','වෙනත්':'💬'};
 
-<footer>GitHub + Vercel + Muse සම්බන්ධ කරලා හදපු වෙනම web application එකක්</footer>
-</div>
-<script>
-const REPO="vidushashashiru-cloud/muse-all-in-one-interface";
-let cat="Video";
-const examples={
-"Video":["Video එක ultra sharp කරන්න, pixels හොඳට පේන්න","Watermark එක remove කරන්න","Environment එක green jungle with waterfall කරන්න","Public link එක එවන්න"],
-"Photo":["ලස්සන wallpaper එකක් හදන්න","Photo එක sharp කරන්න"],
-"Document":["නිවාඩු ලිපියක් ලියන්න","CV එකක් හදන්න"],
-"Search":["අද කාලගුණය කොහොමද?","මේ ගැන සිංහලෙන් කියන්න"],
-"Reminder":["හෙට උදේ 8ට මතක් කරන්න"],
-"වෙනත්":["මට උදව් කරන්න"]
+function toast(msg, err=false){ const t=$('toast'); t.style.display='block'; t.className=err?'err':''; t.id='toast'; t.innerHTML=msg; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------- PIN gate ---------- */
+async function tryPin(pin){
+  const r = await fetch('/api/pin', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pin})});
+  const d = await r.json().catch(()=>({}));
+  if (r.ok && d.ok && d.token){
+    token = d.token; sessionStorage.setItem('vikkaToken', token);
+    $('pinGate').classList.add('hidden'); $('app').classList.remove('hidden');
+    loadResults();
+    return true;
+  }
+  return false;
+}
+$('pinBtn').onclick = async () => {
+  $('pinBtn').disabled = true;
+  const ok = await tryPin($('pinInput').value.trim()).catch(()=>false);
+  $('pinBtn').disabled = false;
+  if (!ok) $('pinToast').textContent = 'PIN එක වැරදියි, ආයෙත් බලන්න 🙂';
 };
-const req=document.getElementById('req'),ex=document.getElementById('examples'),toast=document.getElementById('toast');
-function renderExamples(){ex.innerHTML='';(examples[cat]||[]).forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>{req.value=t;req.focus()};ex.appendChild(b)})}
-document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.cat;renderExamples()});
-renderExamples();
-function text(){return req.value.trim()}
-document.getElementById('send').onclick=()=>{
- if(!text()){toast.style.display='block';toast.textContent='මුලින්ම ඔයාට කරගන්න ඕනේ දේ ලියන්න 🙂';req.focus();return}
- const title=encodeURIComponent(`[${cat}] ${text().slice(0,80)}`);
- const body=encodeURIComponent(`වර්ගය: ${cat}\n\nRequest එක:\n${text()}\n\n— Muse All-in-One website එකෙන් යැව්වේ`);
- window.open(`https://github.com/${REPO}/issues/new?title=${title}&body=${body}`,'_blank');
- toast.style.display='block';toast.textContent='GitHub පිටුව open වුණා. එතන Submit new issue ඔබන්න, එතකොට Muse ට request එක ලැබෙනවා ✅';
+$('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('pinBtn').click(); });
+if (token){ $('pinGate').classList.add('hidden'); $('app').classList.remove('hidden'); }
+
+/* ---------- Categories & examples ---------- */
+function renderCats(){
+  $('cats').innerHTML = '';
+  Object.keys(CATS).forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (c === category ? ' active' : '');
+    b.textContent = CAT_ICONS[c] + ' ' + c;
+    b.onclick = () => { category = c; renderCats(); renderExamples(); };
+    $('cats').appendChild(b);
+  });
+}
+function renderExamples(){
+  $('examples').innerHTML = '';
+  (CATS[category] || []).forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = t;
+    b.onclick = () => { $('prompt').value = t; $('prompt').focus(); };
+    $('examples').appendChild(b);
+  });
+}
+renderCats(); renderExamples();
+
+/* ---------- Attach file / video ---------- */
+$('attachBtn').onclick = () => $('fileInput').click();
+$('fileInput').onchange = () => {
+  attachedFile = $('fileInput').files[0] || null;
+  const p = $('preview'); p.innerHTML = ''; p.style.display = 'none';
+  if (!attachedFile){ $('fileInfo').textContent = 'File එකක් තෝරලා නෑ'; return; }
+  const mb = (attachedFile.size / 1024 / 1024).toFixed(1);
+  $('fileInfo').textContent = '📎 ' + attachedFile.name + ' (' + mb + ' MB)';
+  const url = URL.createObjectURL(attachedFile);
+  if (attachedFile.type.startsWith('video/')) p.innerHTML = '<video controls src="' + url + '"></video>';
+  else if (attachedFile.type.startsWith('image/')) p.innerHTML = '<img alt="preview" src="' + url + '">';
+  if (p.innerHTML) p.style.display = 'block';
 };
-document.getElementById('copy').onclick=async()=>{
- if(!text()){toast.style.display='block';toast.textContent='මුලින්ම request එක ලියන්න 🙂';return}
- await navigator.clipboard.writeText(`[${cat}] ${text()}`);
- toast.style.display='block';toast.textContent='Copy වුණා ✅ Muse chat එකට paste කරලා යවන්නත් පුළුවන්.';
+
+async function uploadAttached(){
+  if (!attachedFile) return null;
+  const { upload } = await import('https://esm.sh/@vercel/blob@2.8.2/client');
+  const bar = $('upProgress'); bar.style.display = 'block'; bar.value = 0;
+  const blob = await upload('uploads/' + attachedFile.name, attachedFile, {
+    access: 'public',
+    handleUploadUrl: '/api/upload',
+    clientPayload: JSON.stringify({ token }),
+    multipart: attachedFile.size > 8 * 1024 * 1024,
+    onUploadProgress: e => { if (e.total) bar.value = Math.round(e.loaded / e.total * 100); }
+  });
+  bar.value = 100;
+  return blob.url;
+}
+
+/* ---------- Facebook Pages (local storage) ---------- */
+function getPages(){ try { return JSON.parse(localStorage.getItem('vikkaPages') || '[]'); } catch { return []; } }
+function savePages(p){ localStorage.setItem('vikkaPages', JSON.stringify(p)); renderPages(); }
+function renderPages(){
+  const pages = getPages();
+  $('pageList').innerHTML = pages.length ? '' : '<p class="note">තාම Page එකක් add කරලා නෑ.</p>';
+  const sel = $('fbPage'); const current = sel.value;
+  sel.innerHTML = '<option value="">— Page එකක් තෝරන්න (upload ඕනේ නැත්නම් හිස්ව තියන්න) —</option>';
+  pages.forEach((p, i) => {
+    const row = document.createElement('div'); row.className = 'pageRow';
+    row.innerHTML = '<b>📘 ' + esc(p.name) + '</b><span>' + esc(p.url) + '</span>';
+    const del = document.createElement('button'); del.textContent = 'අයින් කරන්න';
+    del.onclick = () => { const a = getPages(); a.splice(i,1); savePages(a); };
+    row.appendChild(del); $('pageList').appendChild(row);
+    const o = document.createElement('option'); o.value = i; o.textContent = p.name; sel.appendChild(o);
+  });
+  sel.value = current;
+}
+$('addPageBtn').onclick = () => {
+  const name = $('pageName').value.trim(), url = $('pageUrl').value.trim();
+  if (!name || !url){ toast('Page නමයි URL එකයි දෙකම දාන්න 🙂', true); return; }
+  const pages = getPages(); pages.push({name, url}); savePages(pages);
+  $('pageName').value = ''; $('pageUrl').value = '';
+  toast('📘 <b>' + esc(name) + '</b> Page එක add වුණා ✅');
 };
+renderPages();
+
+/* ---------- Send request to Muse ---------- */
+function requestText(fileUrl){
+  const pageIdx = $('fbPage').value;
+  const page = pageIdx === '' ? null : getPages()[Number(pageIdx)];
+  const lines = [
+    'වර්ගය: ' + category,
+    '',
+    'Prompt එක:',
+    $('prompt').value.trim(),
+    '',
+    'Attach කරපු file එක: ' + (fileUrl || 'නෑ'),
+    '',
+    'Output එක ඕනේ විදිහ: public link + download දෙකම, VIKKA AI website එකේ Output එකට දාන්න (results.json update කරන්න)'
+  ];
+  if (page){
+    lines.push('', 'Facebook Page upload එක:',
+      '- Page එක: ' + page.name + ' (' + page.url + ')',
+      '- Title: ' + ($('fbTitle').value.trim() || '(title එකක් හදන්න)'),
+      '- Hashtags: ' + ($('fbTags').value.trim() || '(hashtags හදන්න)'),
+      '- AI label: ' + ($('aiLabel').checked ? 'ඔව්, AI-generated කියලා label කරන්න' : 'එපා'),
+      '- Upload කරලා post link එකයි analysis (views/likes/comments/shares) එකයි results.json එකට දාන්න');
+  }
+  lines.push('', '— VIKKA AI website එකෙන් යැව්වේ');
+  return lines.join('\n');
+}
+
+$('sendBtn').onclick = async () => {
+  if (!$('prompt').value.trim()){ toast('මුලින්ම prompt එක ලියන්න 🙂', true); $('prompt').focus(); return; }
+  $('sendBtn').disabled = true;
+  try {
+    let fileUrl = null;
+    if (attachedFile){
+      toast('⏳ File එක upload වෙනවා…');
+      fileUrl = await uploadAttached();
+    }
+    const title = encodeURIComponent('[VIKKA AI][' + category + '] ' + $('prompt').value.trim().slice(0, 70));
+    const body = encodeURIComponent(requestText(fileUrl));
+    window.open('https://github.com/' + REPO + '/issues/new?title=' + title + '&body=' + body, '_blank');
+    toast('✅ Request එක ලෑස්තියි' + (fileUrl ? ', file එකත් upload වුණා' : '') + '. Open වුණු GitHub පිටුවේ <b>Submit new issue</b> ඔබන්න — එතකොට Muse වැඩේ පටන් ගන්නවා. Output එක පහළ "Output / මගේ වැඩ" එකට එනවා.');
+  } catch (e) {
+    toast('❌ Upload එක fail වුණා: ' + esc(e.message || e) + '<br>File එක නැතුව යවන්න, නැත්නම් Muse chat එකට file එක එවන්න.', true);
+  } finally {
+    $('sendBtn').disabled = false;
+  }
+};
+
+$('copyBtn').onclick = async () => {
+  if (!$('prompt').value.trim()){ toast('මුලින්ම prompt එක ලියන්න 🙂', true); return; }
+  await navigator.clipboard.writeText(requestText(null));
+  toast('Copy වුණා ✅ Muse chat එකට paste කරලා යවන්නත් පුළුවන්.');
+};
+
+/* ---------- Output / results ---------- */
+function fmt(n){ return n === null || n === undefined ? '—' : Number(n).toLocaleString('en-US'); }
+async function loadResults(){
+  const box = $('results');
+  try {
+    const r = await fetch('results.json?t=' + Date.now(), {cache:'no-store'});
+    const d = await r.json();
+    const items = Array.isArray(d) ? d : (d.results || []);
+    if (!items.length){
+      box.innerHTML = '<p class="note">තාම output එකක් නෑ. උඩින් request එකක් යවන්න — Muse ඉවර කරපුවාම මෙතන public link + download එක්ක පෙන්වනවා 🎁</p>';
+      return;
+    }
+    box.innerHTML = '';
+    items.slice().reverse().forEach(it => {
+      const pub = it.public_link || it.output_url;
+      const dl = it.download_url || it.output_url;
+      const a = it.analysis || {};
+      const div = document.createElement('div'); div.className = 'result';
+      let html = '<h3>' + esc(it.title || 'Output එක') +
+        '<span class="badge ' + esc(it.status || 'done') + '">' + esc(it.status || 'done') + '</span></h3>';
+      html += '<div class="meta">' +
+        (it.facebook_page ? '📘 ' + esc(it.facebook_page) + ' &nbsp;·&nbsp; ' : '') +
+        (it.updated_at ? esc(new Date(it.updated_at).toLocaleString()) : '') +
+        (it.note ? '<br>' + esc(it.note) : '') + '</div>';
+      html += '<div class="actions">';
+      if (pub) html += '<a class="btn pub" target="_blank" rel="noopener" href="' + esc(pub) + '">🔗 Public link</a>';
+      if (dl) html += '<a class="btn dl" download href="' + esc(dl) + '">⬇️ Download</a>';
+      if (it.facebook_post_url) html += '<a class="btn fb" target="_blank" rel="noopener" href="' + esc(it.facebook_post_url) + '">📘 Facebook post එක</a>';
+      html += '</div>';
+      if (it.facebook_post_url || a.views != null || a.likes != null){
+        html += '<div class="stats">' +
+          '<div class="stat"><b>' + fmt(a.views) + '</b><span>👁️ Views</span></div>' +
+          '<div class="stat"><b>' + fmt(a.likes) + '</b><span>👍 Likes</span></div>' +
+          '<div class="stat"><b>' + fmt(a.comments) + '</b><span>💬 Comments</span></div>' +
+          '<div class="stat"><b>' + fmt(a.shares) + '</b><span>↗️ Shares</span></div></div>';
+      }
+      div.innerHTML = html;
+      box.appendChild(div);
+    });
+  } catch (e) {
+    box.innerHTML = '<p class="note">Output load කරන්න බැරි වුණා. Refresh කරලා බලන්න.</p>';
+  }
+}
+$('refreshBtn').onclick = loadResults;
+if (token) loadResults();
 </script>
 </body>
 </html>

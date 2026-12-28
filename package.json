@@ -1,0 +1,1 @@
+{"dependencies":{"@vercel/blob":"^2.8.2"},"description":"VIKKA AI - video, photo, document, search, reminder requests to Muse, with Facebook Page publishing","engines":{"node":">=20"},"name":"vikka-ai","private":true,"type":"module","version":"2.0.0"}
